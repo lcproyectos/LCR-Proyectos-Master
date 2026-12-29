@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>LCR Proyectos · Máster Seguridad</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>LCR PROYECTOS · MÁSTER</h1>
+    <div id="clock" style="font-size:11px; color:var(--muted);">Cargando hora...</div>
+  </div>
+  <span class="badge" id="turnoBadge">SIN TURNO</span>
+</header>
+
+<div class="container">
+  <div id="menu" class="grid">
+    <button class="mod-btn" onclick="openMod('m1')"><span class="mod-icon">🛡️</span><span class="mod-title">1. Control de Turno</span><span class="mod-desc">Apertura, cierre y relevo</span></button>
+    <button class="mod-btn" onclick="openMod('m2')"><span class="mod-icon">📍</span><span class="mod-title">2. Rondas GPS</span><span class="mod-desc">Marcaje de puntos y ruta</span></button>
+    <button class="mod-btn" onclick="openMod('m3')"><span class="mod-icon">🚗</span><span class="mod-title">3. Visitas y Vehículos</span><span class="mod-desc">Control de acceso y patentes</span></button>
+    <button class="mod-btn" onclick="openMod('m4')"><span class="mod-icon">📷</span><span class="mod-title">4. Reporte Fotográfico</span><span class="mod-desc">Evidencia con fecha y hora</span></button>
+    <button class="mod-btn" onclick="openMod('m5')"><span class="mod-icon">⚠️</span><span class="mod-title">5. Novedades / Incidentes</span><span class="mod-desc">Bitácora operativa</span></button>
+    <button class="mod-btn" onclick="openMod('m6')"><span class="mod-icon">🔑</span><span class="mod-title">6. Activos y Llaves</span><span class="mod-desc">Entrega de radios y llaves</span></button>
+    <button class="mod-btn" onclick="openMod('m7')"><span class="mod-icon">📋</span><span class="mod-title">7. Inspección Puesto</span><span class="mod-desc">Checklist de instalación</span></button>
+    <button class="mod-btn" onclick="openMod('m8')"><span class="mod-icon">🚨</span><span class="mod-title">8. Protocolo Emergencia</span><span class="mod-desc">Guía rápida y contactos</span></button>
+    <button class="mod-btn" onclick="openMod('m9')"><span class="mod-icon">🔒</span><span class="mod-title">9. Custodia Evidencia</span><span class="mod-desc">Cadena de custodia</span></button>
+    <button class="mod-btn" onclick="openMod('m10')"><span class="mod-icon">📊</span><span class="mod-title">10. Auditoría y Envío</span><span class="mod-desc">Resumen WhatsApp / CSV</span></button>
+  </div>
+
+  <div id="m1" class="panel">
+    <button class="back-btn" onclick="goHome()">← Volver al Panel</button>
+    <h3>1. Apertura / Cierre de Turno</h3>
+    <label>Guardia en Servicio</label>
+    <input type="text" id="guardiaName" placeholder="Nombre completo">
+    <label>Instalación / Puesto</label>
+    <input type="text" id="puestoName" placeholder="Ej: Portería Principal">
+    <label>Estado del Puesto al Recibir</label>
+    <textarea id="turnoObs" rows="2" placeholder="Sin novedades / Observaciones..."></textarea>
+    <button class="btn btn-success" onclick="saveTurno('INICIO DE TURNO')">Iniciar Turno</button>
+    <button class="btn btn-danger" onclick="saveTurno('CIERRE DE TURNO')">Cerrar Turno</button>
+  </div>
+
+  <div id="m2" class="panel">
+    <button class="back-btn" onclick="goHome()">← Volver al Panel</button>
+    <h3>2. Control de Rondas GPS</h3>
+    <label>Punto de Control / Sector</label>
+    <input type="text" id="rondaPunto" placeholder="Ej: Perímetro Norte / Bodega 2">
+    <label>Estado del Sector</label>
+    <select id="rondaEstado">
+      <option value="Sin novedad - Todo despejado">Sin novedad - Todo despejado</option>
+      <option value="Puerta / Portón abierto">Puerta / Portón abierto</option>
+      <option value="Luminaria apagada / Falla">Luminaria apagada / Falla</option>
+      <option value="Presencia sospechosa">Presencia sospechosa</option>
+    </select>
+    <button class="btn btn-primary" onclick="marcarRondaGPS()">📍 Registrar Punto con GPS Actual</button>
+    <div id="gpsStatus" style="font-size:12px; color:var(--accent); margin-top:8px;"></div>
+  </div>
+
+  <div id="m3" class="panel">
+    <button class="back-btn" onclick="goHome()">← Volver al Panel</button>
+    <h3>3. Control de Visitas y Vehículos</h3>
+    <label>Tipo de Ingreso</label>
+    <select id="visitaTipo">
+      <option value="Peatón / Visita">Peatón / Visita</option>
+      <option value="Vehículo Particular">Vehículo Particular</option>
+      <option value="Camión / Proveedor">Camión / Proveedor</option>
+    </select>
+    <label>Nombre / Empresa</label>
+    <input type="text" id="visitaNombre" placeholder="Nombre o razón social">
+    <label>RUT / Documento y Patente</label>
+    <input type="text" id="visitaId" placeholder="Ej: 12.345.678-9 / Patente ABCD12">
+    <label>Autorizado por / Motivo</label>
+    <input type="text" id="visitaMotivo" placeholder="Ej: Jefatura / Descarga materiales">
+    <button class="btn btn-primary" onclick="registrarVisita()">Registrar Ingreso</button>
+  </div>
+
+  <div id="m4" class="panel">
+    <button class="back-btn" onclick="goHome()">← Volver al Panel</button>
+    <h3>4. Reporte Fotográfico</h3>
+    <label>Tomar Fotografía de Evidencia</label>
+    <input type="file" accept="image/*" capture="environment" onchange="previewFoto(event)">
+    <img id="fotoPreview" style="display:none; width:100%; margin-top:10px; border-radius:8px;">
+    <label>Descripción de la Evidencia</label>
+    <textarea id="fotoDesc" rows="2" placeholder="Detalle de lo capturado..."></textarea>
+    <button class="btn btn-success" onclick="guardarFotoLog()">Guardar en Bitácora</button>
+  </div>
+
+  <div id="m5" class="panel">
+    <button class="back-btn" onclick="goHome()">← Volver al Panel</button>
+    <h3>5. Libro de Novedades / Incidentes</h3>
+    <label>Prioridad</label>
+    <select id="novNivel">
+      <option value="NORMAL">Informativa (Normal)</option>
+      <option value="PREVENTIVA">Alerta Media (Preventiva)</option>
+      <option value="CRÍTICA">Crítica (Emergencia / Intrusión)</option>
+    </select>
+    <label>Detalle del Hecho</label>
+    <textarea id="novTexto" rows="3" placeholder="Relato cronológico de los hechos..."></textarea>
+    <button class="btn btn-primary" onclick="registrarNovedad()">Guardar Novedad</button>
+  </div>
+
+  <div id="m6" class="panel">
+    <button class="back-btn" onclick="goHome()">← Volver al Panel</button>
+    <h3>6. Control de Activos y Llaves</h3>
+    <label>Movimiento</label>
+    <select id="activoAccion">
+      <option value="ENTREGA">Entrega</option>
+      <option value="DEVOLUCIÓN">Devolución</option>
+    </select>
+    <label>Elemento (Llave / Radio / Equipo)</label>
+    <input type="text" id="activoItem" placeholder="Ej: Llave Portón 2 / Radio portátil #4">
+    <label>Responsable</label>
+    <input type="text" id="activoResp" placeholder="Nombre de quien recibe/entrega">
+    <button class="btn btn-primary" onclick="registrarActivo()">Registrar Movimiento</button>
+  </div>
+
+  <div id="m7" class="panel">
+    <button class="back-btn" onclick="goHome()">← Volver al Panel</button>
+    <h3>7. Checklist de Instalación</h3>
+    <label><input type="checkbox" id="chk1" style="width:auto;"> Perímetro y cercos íntegros</label>
+    <label><input type="checkbox" id="chk2" style="width:auto;"> Cámaras CCTV operativas</label>
+    <label><input type="checkbox" id="chk3" style="width:auto;"> Iluminación exterior funcionando</label>
+    <label><input type="checkbox" id="chk4" style="width:auto;"> Accesos vehiculares y peatonales asegurados</label>
+    <label><input type="checkbox" id="chk5" style="width:auto;"> Equipos de comunicación y linterna con carga</label>
+    <button class="btn btn-success" onclick="guardarChecklist()">Guardar Inspección</button>
+  </div>
+
+  <div id="m8" class="panel">
+    <button class="back-btn" onclick="goHome()">← Volver al Panel</button>
+    <h3>8. Protocolo y Teléfonos de Emergencia</h3>
+    <p style="font-size:13px;">1. Mantener la calma y resguardar integridad física.<br>2. Notificar de inmediato a Central y Carabineros.<br>3. Registrar hora exacta y características.</p>
+    <a href="tel:133" class="btn btn-danger">📞 Llamar Carabineros (133)</a>
+    <a href="tel:132" class="btn btn-primary">🚒 Llamar Bomberos (132)</a>
+    <a href="tel:131" class="btn btn-success">🚑 Llamar Ambulancia (131)</a>
+  </div>
+
+  <div id="m9" class="panel">
+    <button class="back-btn" onclick="goHome()">← Volver al Panel</button>
+    <h3>9. Cadena de Custodia de Evidencia</h3>
+    <label>Código / Descripción del Elemento</label>
+    <input type="text" id="custItem" placeholder="Ej: Herramienta abandonada en cerco">
+    <label>Lugar del Hallazgo</label>
+    <input type="text" id="custLugar" placeholder="Sector exacto">
+    <label>Entregado a (Carabineros / Supervisor)</label>
+    <input type="text" id="custDestino" placeholder="Nombre / Grado / Institución">
+    <button class="btn btn-primary" onclick="registrarCustodia()">Sellar Registro de Custodia</button>
+  </div>
+
+  <div id="m10" class="panel">
+    <button class="back-btn" onclick="goHome()">← Volver al Panel</button>
+    <h3>10. Auditoría y Envío de Informe</h3>
+    <button class="btn btn-success" onclick="enviarWhatsApp()">📲 Enviar Informe por WhatsApp</button>
+    <button class="btn btn-primary" onclick="exportarCSV()">📥 Descargar Auditoría CSV</button>
+    <button class="btn btn-danger" onclick="borrarHistorial()">🗑️ Limpiar Registros del Turno</button>
+    <h4 style="margin-top:16px;">Historial en Memoria:</h4>
+    <div id="historialList"></div>
+  </div>
+</div>
+
+<div class="sos-bar">
+  <a href="tel:133" style="background:var(--danger); color:#fff;">🚨 SOS 133</a>
+  <button onclick="enviarWhatsApp()" style="background:var(--accent); color:#000;">📲 Reportar Turno</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
