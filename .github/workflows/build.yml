@@ -14,7 +14,10 @@ jobs:
 
       - name: Arreglar AndroidManifest
         run: |
-          sed -i 's|http://android.com|http://android.com|g' app/src/main/AndroidManifest.xml
+          P1="http://schemas."
+          P2="android.com"
+          P3="/apk/res/android"
+          sed -i "s|http://android.com|${P1}${P2}${P3}|g" app/src/main/AndroidManifest.xml
 
       - name: Configurar Java 17
         uses: actions/setup-java@v4
